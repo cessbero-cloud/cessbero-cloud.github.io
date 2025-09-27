@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>npc_extremadura Animado</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(270deg, #999999, #cccccc, #999999);
+      background-size: 600% 600%;
+      animation: fondoAnimado 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Arial', sans-serif;
+      color: white;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 4em;
+      font-weight: bold;
+      background: linear-gradient(45deg, #1e3d59, #f39c12, #e74c3c, #8e44ad, #1e3d59);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: colorShift 8s ease infinite, brillo 3s ease-in-out infinite;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    @keyframes colorShift {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    @keyframes brillo {
+      0%, 100% {text-shadow: 0 0 10px #fff, 0 0 20px #f39c12, 0 0 30px #f39c12;}
+      50% {text-shadow: 0 0 20px #fff, 0 0 30px #f39c12, 0 0 40px #f39c12;}
+    }
+
+    .logo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      margin-bottom: 40px;
+      object-fit: cover;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 2.5em;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #1e3d59;
+    }
+
+    /* MEME SECTION (oculto por defecto) */
+    #memeSection {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 30px;
+      text-align: center;
+      color: white;
+    }
+
+    #memeForm {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    #memeForm input {
+      padding: 10px;
+      font-size: 1em;
+    }
+
+    #memeForm button {
+      padding: 10px;
+      font-size: 1em;
+      background-color: #1e3d59;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #resultadoMeme {
+      margin-top: 30px;
+    }
+  </style>
+
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <h1>npc_extremadura</h1>
+
+  <!-- Logo principal -->
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJrR6yiA9iglwS8HPlur-QlL3eTWsc5Lm4wg&s" alt="Logo NPC Extremadura" class="logo" />
+
+  <!-- Íconos sociales -->
+  <div class="social-links">
+    <a href="https://instagram.com/npc_extremadura" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.youtube.com/@npc_extremadura" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.tiktok.com/@npcextremadura" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    
+    <!-- Botón de MEMES -->
+    <a href="#" onclick="mostrarMemes()" aria-label="Memes"><i class="fas fa-laugh-squint"></i></a>
+  </div>
+
+  <!-- Sección MEMES OCULTA -->
+  <section id="memeSection">
+    <h2 style="font-size: 2.2em; margin-bottom: 10px;">Memes Nutricionales</h2>
+
+    <form id="memeForm">
+      <input type="text" id="sexo" placeholder="Sexo (H/M)" required />
+      <input type="number" id="edad" placeholder="Edad (años)" required />
+      <input type="number" id="peso" placeholder="Peso (kg)" required />
+      <input type="number" id="altura" placeholder="Altura (cm)" required />
+      <button type="submit">Ver Meme</button>
+    </form>
+
+    <div id="resultadoMeme"></div>
+  </section>
+
+  <script>
+    function mostrarMemes() {
+      const memeSection = document.getElementById("memeSection");
+      memeSection.style.display = memeSection.style.display === "none" ? "flex" : "none";
+    }
+
+    document.getElementById("memeForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const peso = parseFloat(document.getElementById("peso").value);
+      const altura = parseFloat(document.getElementById("altura").value) / 100; // cm a m
+      const edad = parseInt(document.getElementById("edad").value);
+      const sexo = document.getElementById("sexo").value.trim().toUpperCase();
+
+      const imc = peso / (altura * altura);
+      let resultadoHtml = `<p style="font-size: 1.5em;">Tu IMC es <strong>${imc.toFixed(2)}</strong></p>`;
+
+      if (imc > 25) {
+        resultadoHtml += `
+          <p style="font-size: 2em; color: #f39c12;">¡Oye hermano dejate de bollicaos!</p>
+          <img src="https://media.tenor.com/FvP9NEDr9oYAAAAd/oye-genda-genda.gif" alt="Oye Genda" style="max-width: 300px; border-radius: 15px; margin-top: 15px;" />
+          <p style="margin-top: 20px;">
+        
+          </p>
+        `;
+      } else {
+        resultadoHtml += `
+          <p style="font-size: 2em; color: #2ecc71;">¡Todo en orden! Sigue así 💪</p>
+          <img src="https://media.tenor.com/Tb_M3uLOj6EAAAAd/cheems-running.gif" alt="Cheems Fit" style="max-width: 250px; border-radius: 10px; margin-top: 15px;" />
+        `;
+      }
+
+      document.getElementById("resultadoMeme").innerHTML = resultadoHtml;
+    });
+  </script>
+
+</body>
+</html>
